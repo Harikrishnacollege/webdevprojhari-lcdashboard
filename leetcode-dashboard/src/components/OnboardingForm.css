@@ -1,0 +1,91 @@
+.onboard-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.onboard-card {
+  width: 100%;
+  max-width: 660px;
+  background: linear-gradient(160deg, var(--bg-card), var(--bg-elevated));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+
+.onboard-card h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+
+.onboard-card p {
+  margin: 8px 0 18px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.onboard-form {
+  display: grid;
+  gap: 12px;
+}
+
+.onboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.onboard-group {
+  display: grid;
+  gap: 6px;
+}
+
+.onboard-group label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.onboard-group input,
+.onboard-group select {
+  background: var(--bg-base);
+  border: 1px solid var(--border-mid);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  outline: none;
+}
+
+.onboard-group input:focus,
+.onboard-group select:focus {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+
+.onboard-error {
+  color: #fda4af;
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.onboard-submit {
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  cursor: pointer;
+  color: #001116;
+  background: var(--accent-grad);
+}
+
+@media (max-width: 640px) {
+  .onboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,223 @@
+TABLE OF CONTENTS CONTENT (READY-TO-USE)
+
+Abstract
+The LeetCode Dashboard project is a web-based productivity and progress-tracking platform built to help coding interview aspirants manage problem-solving in a structured way. The system provides a unified dashboard for viewing problems, filtering by multiple criteria, tracking solved status, visualizing analytics, following a roadmap, and maintaining a personalized profile.
+The application is developed using React with modular components and uses browser local storage for lightweight persistence.
+Key features include:
+- Problem cards and table view with dynamic filters/sorting
+- Progress analytics and topic-wise performance views
+- Interactive roadmap page with topic-node filtering
+- Profile management with detailed personal fields
+- Simple authentication flow with first-time onboarding form
+
+The goal is to reduce interview preparation friction by making practice measurable, navigable, and personalized.
+
+1. INTRODUCTION
+Competitive coding and technical interview preparation require consistency, tracking, and strategy. Most learners solve problems but fail to monitor gaps across topics and difficulty levels. This project addresses that gap by building a focused dashboard that combines problem management, analytics, and profile personalization in one interface.
+
+1.1 Problem Statement
+Learners often struggle to:
+- Track solved vs unsolved problems clearly
+- Focus on weak topics
+- Maintain a roadmap-guided progression
+- Keep preparation data organized across sessions
+
+1.2 Proposed Solution
+LeetCode Dashboard provides:
+- A searchable and filterable question workspace
+- Real-time progress statistics
+- Topic and difficulty analytics
+- A visual roadmap for structured learning
+- User profile and onboarding flow for personalization
+
+1.3 Scope
+The current scope includes:
+- Frontend-only React application
+- Local data storage and local JSON problem dataset
+- UI-focused authentication (name-sake sign-in + first-time signup onboarding)
+
+Out-of-scope (for now):
+- Backend APIs/database
+- Multi-user cloud sync
+- Third-party OAuth authentication
+
+2. PROJECT DESCRIPTION AND GOALS
+This project is designed as a practical interview-preparation assistant. It merges core productivity workflows into one interface: discover problems, solve and mark progress, analyze trends, and follow a topic roadmap.
+
+2.1 PROJECT PLAN
+Phase-wise plan:
+1. Core dashboard scaffold
+- Navbar, sidebar, question list/grid, solved toggling
+2. Filtering and sorting engine
+- Difficulty, tags/topics, company, status, search, sorting
+3. Progress and analytics
+- Stats bar, completion percentages, topic-level insights
+4. Roadmap view
+- Visual node graph and topic-focused navigation
+5. Profile and personalization
+- Detailed profile fields and editing workflow
+6. Authentication + onboarding
+- Sign-in/create-account and first-time form flow
+7. UI polish and responsiveness
+- Mobile behavior, visual consistency, UX refinement
+
+2.2 Goals
+- Improve preparation consistency through visible progress
+- Help users identify weak areas via analytics
+- Encourage structured learning through roadmap navigation
+- Provide a smooth, minimal-friction user experience
+
+3. TECHNICAL SPECIFICATION
+
+3.1 REQUIREMENTS
+
+3.1.1 Functional Requirements
+- User can sign in with validation (username/password)
+- User can create account; first-time users must complete onboarding form
+- User can view all problems in grid or table mode
+- User can search problems by title/topic/id
+- User can filter by:
+  - Difficulty
+  - Topic/tag
+  - Company
+  - Solved/unsolved status
+- User can sort problems by id, difficulty, acceptance, title
+- User can mark/unmark problems as solved
+- User can reset filters and solved progress
+- User can view analytics (overall + topic/difficulty)
+- User can navigate roadmap and click topic nodes to filter dashboard
+- User can update detailed profile information
+- User can log out
+
+3.1.2 Non-Functional Requirements
+- Responsive UI for desktop and mobile
+- Fast rendering for moderate question datasets
+- Persistent local state using browser localStorage
+- Component-based maintainable code architecture
+- Clean, readable, dark-themed modern interface
+
+3.2 TECHNICAL STACK
+- Frontend: React (functional components + hooks)
+- Styling: CSS modules/files per component
+- Data Source: Static JSON question dataset
+- Persistence:
+  - User data in localStorage
+  - Solved question ids in localStorage
+
+3.3 SYSTEM SPECIFICATION
+Suggested runtime environment:
+- OS: Windows/Linux/macOS
+- Browser: Latest Chrome/Edge/Firefox
+- Node.js: 16+ (recommended 18+)
+- npm: 8+
+- RAM: 4 GB minimum
+- Disk: < 500 MB for source + dependencies
+
+4. DESIGN APPROACH AND DETAILS
+
+4.1 DESIGN
+The project uses a component-driven architecture:
+- App acts as orchestration/root state manager
+- Reusable UI components for each page section
+- Separate pages for Dashboard, Analytics, Roadmap, and Profile
+- Authentication/onboarding gating before main app
+
+Design principles:
+- Minimal friction interactions
+- High-contrast data readability
+- Modular code for easy extension
+
+4.1.1 Data Flow Diagram (DFD)
+Level-1 style flow (text form):
+
+1. User enters application
+2. Auth module checks local user state
+3. If no user: show Login
+4. If first signup: show Onboarding Form
+5. On completion: save profile data -> open Profile/Main App
+6. User interacts with Dashboard/Analytics/Roadmap/Profile
+7. State updates (filters, solved, profile edits) persist to localStorage
+8. UI re-renders with updated computed stats
+
+Mermaid DFD:
+flowchart TD
+A[User Opens App] --> B{User Exists?}
+B -- No --> C[Login / Create Account]
+C --> D{Create Account?}
+D -- Yes --> E[Onboarding Form]
+D -- No --> F[Dashboard]
+E --> G[Save Profile Details]
+G --> H[Profile Page]
+B -- Yes --> I{Onboarding Completed?}
+I -- No --> E
+I -- Yes --> F
+F --> J[Mark Solved / Filter / Sort]
+J --> K[Persist to LocalStorage]
+K --> L[Analytics & Roadmap Updates]
+H --> M[Edit Profile]
+M --> K
+
+5. CODE
+Project structure is organized by components, utilities, data, and global styles.
+
+5.1 Key Modules
+- App
+  - Root routing/state logic
+  - Auth and onboarding gating
+  - Shared state for filters, solved set, user
+- Dashboard components
+  - Navbar, Sidebar, QuestionCard, QuestionTable, StatsBar
+- Analytics page
+  - Progress metrics and visual summaries
+- Roadmap page
+  - Node graph and topic-click filtering
+- Profile page
+  - Detailed personal info edit + progress summary
+- Auth flow
+  - Login page + first-time onboarding form
+- Utils
+  - Filtering, sorting, solved toggling helpers
+
+5.2 Core Logic Highlights
+- Solved tracking:
+  - Uses Set for quick solved lookup
+  - Persists solved ids to localStorage
+- Filtering pipeline:
+  - Search + difficulty + tags + company + status
+- Onboarding behavior:
+  - Create account sets onboardingCompleted false
+  - Onboarding submit sets true and redirects to profile
+- Roadmap interaction:
+  - Click node => apply corresponding topic filter in dashboard
+
+6. SCREENSHOTS
+Include these screenshots in this section:
+1. Login page
+2. Create account mode
+3. Onboarding form page
+4. Dashboard (grid mode)
+5. Dashboard (table mode)
+6. Analytics page
+7. Roadmap page
+8. Profile page (view mode)
+9. Profile page (edit mode)
+10. Reset flow and filtered topic view from roadmap click
+
+For each screenshot, add:
+- Figure number
+- Caption (what feature is shown)
+- Brief one-line explanation
+
+7. REFERENCES
+1. React Documentation
+https://react.dev
+
+2. MDN Web Docs (Local Storage, JS, CSS)
+https://developer.mozilla.org
+
+3. LeetCode Platform (problem taxonomy inspiration)
+https://leetcode.com
+
+4. UI/UX reference for dashboard design patterns
+https://www.behance.net
+https://dribbble.com

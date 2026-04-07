@@ -1,0 +1,90 @@
+/* ── Stats Bar ── */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+/* Mobile filter btn */
+.stats-bar__filter-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.stats-bar__filter-btn:hover {
+  color: var(--accent-1);
+  border-color: var(--accent-border);
+  background: var(--accent-glow);
+}
+
+/* Counts */
+.stats-bar__counts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.stats-bar__total {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.stats-bar__divider {
+  color: var(--text-muted);
+}
+
+.stats-bar__count {
+  font-weight: 500;
+}
+
+.stats-bar__count--easy   { color: var(--easy); }
+.stats-bar__count--medium { color: var(--medium); }
+.stats-bar__count--hard   { color: var(--hard); }
+
+/* Distribution bar */
+.stats-bar__dist {
+  display: flex;
+  height: 4px;
+  width: 160px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  margin-left: auto;
+  gap: 1px;
+}
+
+.stats-bar__dist-seg {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 1px;
+  transition: flex 0.4s ease;
+}
+
+.stats-bar__dist-seg--easy   { background: var(--easy); }
+.stats-bar__dist-seg--medium { background: var(--medium); }
+.stats-bar__dist-seg--hard   { background: var(--hard); }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .stats-bar__filter-btn { display: flex; }
+}
+
+@media (max-width: 500px) {
+  .stats-bar__dist { display: none; }
+}
